@@ -89,8 +89,8 @@ void GameState::register_at_renderer()
         this->board[0].size(),
         this->pixel_size,
         this->refresh_rate,
-        [this]()
-        { this->render_board(); },
+        [this](std::int32_t pos_h, std::int32_t pos_w)
+        { this->render_board(pos_h, pos_w); },
         [this]()
         { this->next_generation(); });
 }
@@ -108,7 +108,7 @@ void GameState::print_board() const
     }
 }
 
-void GameState::render_board()
+void GameState::render_board(int32_t pos_h, int32_t pos_w)
 {
     const std::uint32_t rows = board.size();
     const std::uint32_t cols = board[0].size();
@@ -116,21 +116,14 @@ void GameState::render_board()
     {
         for (int c = 0; c < cols; ++c)
         {
-            if (board[r][c])
+            uint32_t h = ((r + pos_h) % rows + rows) % rows;
+            uint32_t w = ((c + pos_w) % cols + cols) % cols;
+            if (board[h][w])
             {
                 render.set_pixel(c, r);
             }
         }
     }
-    // std::cout << "Rendering board: " << std::endl;
-    // for (int r = 0; r < rows; ++r)
-    // {
-    //     for (int c = 0; c < cols; ++c)
-    //     {
-    //         std::cout << " " << board[r][c] << " ";
-    //     }
-    //     std::cout << std::endl;
-    // }
 }
 
 void GameState::next_generation()

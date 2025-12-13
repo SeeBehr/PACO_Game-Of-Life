@@ -23,14 +23,14 @@ int main(int argc, char **argv)
 		// size of each cell in pixels
 		constexpr std::int32_t pixel_size = 1;
 		// refresh rate in milliseconds
-		constexpr std::int32_t refresh_rate = 50;
+		constexpr std::int32_t refresh_rate = 20;
 		// probability of a cell being alive at start (0-100)
 		constexpr std::int32_t alive_prob = 30;
 		// scaling factor for window size
-		std::uint32_t multiply = 4;
+		std::uint32_t multiply = 1;
 
 		Render render(&argc, argv);
-		GameState game(height * multiply, width * multiply, pixel_size, refresh_rate, alive_prob, false, render, GameState::SEED::random);
+		GameState game(height * multiply, width * multiply, pixel_size, refresh_rate, alive_prob, true, render, GameState::SEED::random);
 		game.register_at_renderer();
 		render.start();
 	}
@@ -45,7 +45,7 @@ int main(int argc, char **argv)
 			std::cout << "(" << rank << ") Worker process with rank " << rank << " is running." << std::endl;
 			std::cout << "(" << rank << ") Waiting for dim data from master process..." << std::endl;
 #endif
-			callMPI(MPI_Recv(dim, 2, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUSES_IGNORE));
+			callMPI(MPI_Recv(dim, 2, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
 			board_snipped = (int32_t *)malloc(dim[0] * dim[1] * sizeof(int32_t));
 			new_board_snipped = (int32_t *)malloc((dim[0] - 2) * (dim[1] - 2) * sizeof(int32_t));
 #ifdef DEBUG

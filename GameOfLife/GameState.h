@@ -37,10 +37,10 @@ private:
     void clear_screen() const;
     void produce_large_spaceship(std::vector<std::vector<int32_t>> &board, int pos_x, int pos_y);
     TIME_DELTA_DURATION_TYPE calculate_avg_time_delta() const;
-    void PPM_writer(std::vector<std::vector<int32_t>> in, const std::string& name, int height, int width);
+    void PPM_writer(std::vector<std::vector<int32_t>> in, const std::string &name, int height, int width);
 
 public:
-    void render_board();
+    void render_board(int32_t pos_h, int32_t pos_w);
     void next_generation();
     GameState(int rows, int cols, int pixel_size, int refresh_rate, int aliveProb, bool circular, Render &render, GameState::SEED seed);
     void register_at_renderer();
