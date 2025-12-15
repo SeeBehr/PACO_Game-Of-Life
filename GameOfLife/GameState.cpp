@@ -393,7 +393,7 @@ void GameState::calculate_snipped(unsigned char *out, unsigned char *board_snipp
     int rank;
     callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
     const uint32_t inner_cols = cols - 2;
-// #pragma omp parallel for collapse(2)
+#pragma omp parallel for collapse(2)
     for (int r = 1; r < rows - 1; ++r)
     {
         for (int c = 1; c < cols - 1; ++c)
