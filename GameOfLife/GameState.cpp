@@ -43,7 +43,7 @@ void GameState::initialize_board(const std::uint32_t rows, const std::uint32_t c
     board.resize(rows, std::vector<unsigned char>(cols, 0));
     if (Seed == GameState::SEED::random)
     {
-#pragma omp parallel for collapse(2)
+#pragma omp parallel for
         for (std::int32_t r = 0; r < rows; ++r)
         {
             for (std::int32_t c = 0; c < cols; ++c)
@@ -60,7 +60,7 @@ void GameState::initialize_board(const std::uint32_t rows, const std::uint32_t c
     }
     else if (Seed == GameState::SEED::large_spaceship)
     {
-#pragma omp parallel for collapse(2)
+#pragma omp parallel for
         for (int r = 0; r < rows; ++r)
         {
             for (int c = 0; c < cols; ++c)
@@ -393,7 +393,7 @@ void GameState::calculate_snipped(unsigned char *out, unsigned char *board_snipp
     int rank;
     callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
     const uint32_t inner_cols = cols - 2;
-#pragma omp parallel for collapse(2)
+#pragma omp parallel for
     for (int r = 1; r < rows - 1; ++r)
     {
         for (int c = 1; c < cols - 1; ++c)
