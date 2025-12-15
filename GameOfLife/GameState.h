@@ -9,11 +9,6 @@
 class GameState
 {
 public:
-    enum class Mode
-    {
-        conway,
-        runners
-    };
     enum SEED
     {
         random,
@@ -24,7 +19,6 @@ private:
     std::vector<std::vector<unsigned char>> board;
     bool circular;
     Render &render;
-    Mode mode;
     GameState::SEED Seed;
     long generation;
     std::vector<TIME_DELTA_DURATION_TYPE> time_delta;
