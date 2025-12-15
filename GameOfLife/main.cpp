@@ -7,8 +7,7 @@
 #include <GL/glut.h>
 #include <mpi.h>
 
-int main(int argc, char **argv)
-{
+int main(int argc, char** argv) {
 	callMPI(MPI_Init(&argc, &argv));
 	int rank;
 	callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
@@ -17,17 +16,17 @@ int main(int argc, char **argv)
 		std::cout << "Master process is running." << std::endl;
 		// Define simulation parameters
 		// number of rows
-		constexpr std::int32_t height = 1080;
+		constexpr std::uint32_t height = 512;
 		// number of columns
-		constexpr std::int32_t width = 1920;
+		constexpr std::uint32_t width = 1028;
 		// size of each cell in pixels
-		constexpr std::int32_t pixel_size = 1;
+		constexpr std::uint32_t pixel_size = 1;
 		// refresh rate in milliseconds
-		constexpr std::int32_t refresh_rate = 20;
+		constexpr std::uint32_t refresh_rate = 50;
 		// probability of a cell being alive at start (0-100)
-		constexpr std::int32_t alive_prob = 30;
+		constexpr std::uint32_t alive_prob = 30;
 		// scaling factor for window size
-		std::uint32_t multiply = 1;
+		std::uint32_t multiply = 16;
 
 		Render render(&argc, argv);
 		GameState game(height * multiply, width * multiply, pixel_size, refresh_rate, alive_prob, true, render, GameState::SEED::random);
@@ -45,14 +44,14 @@ int main(int argc, char **argv)
 			std::cout << "(" << rank << ") Worker process with rank " << rank << " is running." << std::endl;
 			std::cout << "(" << rank << ") Waiting for dim data from master process..." << std::endl;
 #endif
-			callMPI(MPI_Recv(dim, 2, MPI_INT32_T, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+			callMPI(MPI_Recv(dim, 2, MPI_UINT32_T, 0, 0, MPI_COMM_WORLD, MPI_STATUSES_IGNORE));
 			board_snipped = (unsigned char *)malloc(dim[0] * dim[1] * sizeof(unsigned char));
 			new_board_snipped = (unsigned char *)malloc((dim[0] - 2) * (dim[1] - 2) * sizeof(unsigned char));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") Received dim: " << dim[0] << " x " << dim[1] << std::endl;
 			std::cout << "(" << rank << ") Receiving board snipped data from master process..." << std::endl;
 #endif
-			callMPI(MPI_Recv(board_snipped, dim[0] * dim[1], MPI_CHAR, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+			callMPI(MPI_Recv(board_snipped, dim[0] * dim[1], MPI_UNSIGNED_CHAR, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") received: " << std::endl;
 			for (int i = 0; i < dim[0]; ++i)
@@ -73,12 +72,12 @@ int main(int argc, char **argv)
 			std::cout << "(" << rank << ") sent dim: " << dim[0] << " x " << dim[1] << std::endl;
 #endif
 			MPI_Request request;
-			callMPI(MPI_Isend(dim, 2, MPI_CHAR, 0, 0, MPI_COMM_WORLD, &request));
+			callMPI(MPI_Isend(dim, 2, MPI_UINT32_T, 0, 0, MPI_COMM_WORLD, &request));
 			callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") Sending new board snipped data to master process..." << std::endl;
 #endif
-			callMPI(MPI_Isend(new_board_snipped, (dim[0]) * (dim[1]), MPI_CHAR, 0, 0, MPI_COMM_WORLD, &request));
+			callMPI(MPI_Isend(new_board_snipped, (dim[0]) * (dim[1]), MPI_UNSIGNED_CHAR, 0, 0, MPI_COMM_WORLD, &request));
 			callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
 			free(dim);
 			free(board_snipped);

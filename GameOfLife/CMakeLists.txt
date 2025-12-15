@@ -44,8 +44,13 @@ if(ENABLE_OPENMP)
                 /opt/homebrew/opt/libomp/lib
                 /usr/local/opt/libomp/lib
         )
-        if(LIBOMP)
+        find_path(LIBOMP_INCLUDE NAMES omp.h PATHS
+            /opt/homebrew/opt/libomp/include
+            /usr/local/opt/libomp/include
+        )
+        if(LIBOMP AND LIBOMP_INCLUDE)
             target_compile_options(GameOfLife PRIVATE -Xpreprocessor -fopenmp)
+            target_include_directories(GameOfLife PRIVATE ${LIBOMP_INCLUDE})
             target_link_libraries(GameOfLife PRIVATE ${LIBOMP})
             target_compile_definitions(GameOfLife PRIVATE USE_OPENMP)
         else()
@@ -95,32 +100,8 @@ if(ENABLE_MPI)
         message(STATUS "MPI include dirs: ${MPI_C_INCLUDE_PATH} ${MPI_CXX_INCLUDE_DIRS}")
         message(STATUS "MPI libs: ${MPI_LIBRARIES} ${MPI_CXX_LIBRARIES}")
 
-        # Preferred: imported target
         if (TARGET MPI::MPI_CXX)
             target_link_libraries(GameOfLife PRIVATE MPI::MPI_CXX)
-            target_compile_definitions(GameOfLife PRIVATE USE_MPI)
-        else()
-            # Compatibility fallback
-            if (DEFINED MPI_CXX_INCLUDE_DIRS AND MPI_CXX_INCLUDE_DIRS)
-                target_include_directories(GameOfLife PRIVATE ${MPI_CXX_INCLUDE_DIRS})
-            elseif(DEFINED MPI_C_INCLUDE_PATH AND MPI_C_INCLUDE_PATH)
-                target_include_directories(GameOfLife PRIVATE ${MPI_C_INCLUDE_PATH})
-            elseif(DEFINED ENV{MPI_ROOT})
-                target_include_directories(GameOfLife PRIVATE "$ENV{MPI_ROOT}/Include")
-            else()
-                message(WARNING "MPI include directory not set; you may need to set MPI_ROOT or MPI_C_INCLUDE_PATH")
-            endif()
-
-            if (DEFINED MPI_CXX_LIBRARIES AND MPI_CXX_LIBRARIES)
-                target_link_libraries(GameOfLife PRIVATE ${MPI_CXX_LIBRARIES})
-            elseif (DEFINED MPI_LIBRARIES AND MPI_LIBRARIES)
-                target_link_libraries(GameOfLife PRIVATE ${MPI_LIBRARIES})
-            elseif(DEFINED ENV{MPI_ROOT})
-                target_link_libraries(GameOfLife PRIVATE "$ENV{MPI_ROOT}/Lib/x64/msmpi.lib")
-            else()
-                message(WARNING "MPI libraries not set; you may need to set MPI_ROOT or MPI_LIBRARIES")
-            endif()
-
             target_compile_definitions(GameOfLife PRIVATE USE_MPI)
         endif()
     endif()
@@ -135,6 +116,7 @@ endif()
 find_package(OpenGL REQUIRED)
 
 if(WIN32)
+    target_link_directories(GameOfLife PRIVATE ${NUOPENGL_LIBDIR})
     target_link_libraries(GameOfLife
             PRIVATE
             freeglut
@@ -176,6 +158,8 @@ elseif(APPLE)
         endif()
     endif()
 else()
-    # Generic UNIX: just link OpenGL; tweak as needed for your distro
-    target_link_libraries(GameOfLife PRIVATE OpenGL::GL)
+    # Generic UNIX (Linux): Link OpenGL and GLUT
+    find_package(GLUT REQUIRED)
+    target_include_directories(GameOfLife PRIVATE ${GLUT_INCLUDE_DIR})
+    target_link_libraries(GameOfLife PRIVATE OpenGL::GL OpenGL::GLU GLUT::GLUT)
 endif()
