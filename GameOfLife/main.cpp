@@ -38,21 +38,21 @@ int main(int argc, char **argv)
 	{
 		while (true)
 		{
-			int32_t *board_snipped;
-			int32_t *new_board_snipped;
+			unsigned char *board_snipped;
+			unsigned char *new_board_snipped;
 			int *dim = new int[2];
 #ifdef DEBUG
 			std::cout << "(" << rank << ") Worker process with rank " << rank << " is running." << std::endl;
 			std::cout << "(" << rank << ") Waiting for dim data from master process..." << std::endl;
 #endif
-			callMPI(MPI_Recv(dim, 2, MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
-			board_snipped = (int32_t *)malloc(dim[0] * dim[1] * sizeof(int32_t));
-			new_board_snipped = (int32_t *)malloc((dim[0] - 2) * (dim[1] - 2) * sizeof(int32_t));
+			callMPI(MPI_Recv(dim, 2, MPI_INT32_T, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+			board_snipped = (unsigned char *)malloc(dim[0] * dim[1] * sizeof(unsigned char));
+			new_board_snipped = (unsigned char *)malloc((dim[0] - 2) * (dim[1] - 2) * sizeof(unsigned char));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") Received dim: " << dim[0] << " x " << dim[1] << std::endl;
 			std::cout << "(" << rank << ") Receiving board snipped data from master process..." << std::endl;
 #endif
-			callMPI(MPI_Recv(board_snipped, dim[0] * dim[1], MPI_INT, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+			callMPI(MPI_Recv(board_snipped, dim[0] * dim[1], MPI_CHAR, 0, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") received: " << std::endl;
 			for (int i = 0; i < dim[0]; ++i)
@@ -73,12 +73,12 @@ int main(int argc, char **argv)
 			std::cout << "(" << rank << ") sent dim: " << dim[0] << " x " << dim[1] << std::endl;
 #endif
 			MPI_Request request;
-			callMPI(MPI_Isend(dim, 2, MPI_INT, 0, 0, MPI_COMM_WORLD, &request));
+			callMPI(MPI_Isend(dim, 2, MPI_CHAR, 0, 0, MPI_COMM_WORLD, &request));
 			callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
 #ifdef DEBUG
 			std::cout << "(" << rank << ") Sending new board snipped data to master process..." << std::endl;
 #endif
-			callMPI(MPI_Isend(new_board_snipped, (dim[0]) * (dim[1]), MPI_INT, 0, 0, MPI_COMM_WORLD, &request));
+			callMPI(MPI_Isend(new_board_snipped, (dim[0]) * (dim[1]), MPI_CHAR, 0, 0, MPI_COMM_WORLD, &request));
 			callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
 			free(dim);
 			free(board_snipped);
