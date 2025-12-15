@@ -21,7 +21,7 @@ void GameState::clear_screen() const
         std::cout << std::endl;
 }
 
-void GameState::produce_large_spaceship(std::vector<std::vector<int32_t>> &n_board, const int pos_h, const int pos_w)
+void GameState::produce_large_spaceship(std::vector<std::vector<unsigned char>> &n_board, const uint32_t pos_h, const uint32_t pos_w)
 {
     n_board[pos_h][pos_w + 2] = true;
     n_board[pos_h][pos_w + 3] = true;
@@ -38,9 +38,9 @@ void GameState::produce_large_spaceship(std::vector<std::vector<int32_t>> &n_boa
     n_board[pos_h - 1][pos_w + 5] = true;
 }
 
-void GameState::initialize_board(const std::int32_t rows, const std::int32_t cols, const std::int32_t alive_prob)
+void GameState::initialize_board(const std::uint32_t rows, const std::uint32_t cols, const std::uint32_t alive_prob)
 {
-    board.resize(rows, std::vector<int32_t>(cols, 0));
+    board.resize(rows, std::vector<unsigned char>(cols, 0));
     if (Seed == GameState::SEED::random)
     {
 #pragma omp parallel for collapse(2)
@@ -75,7 +75,7 @@ void GameState::initialize_board(const std::int32_t rows, const std::int32_t col
     }
 }
 
-GameState::GameState(const int rows, const int cols, const int pixel_size, const int refresh_rate, const int aliveProb, const bool circular, Render &render, const SEED seed)
+GameState::GameState(const uint32_t rows, const uint32_t cols, const uint32_t pixel_size, const uint32_t refresh_rate, const uint32_t aliveProb, const bool circular, Render &render, const SEED seed)
     : circular(circular), render(render), Seed(seed), generation(0), time_delta(std::vector<TIME_DELTA_DURATION_TYPE>()), pixel_size(pixel_size), refresh_rate(refresh_rate)
 {
     time_delta.reserve(TIME_DELTA_SIZE);
@@ -138,7 +138,7 @@ void GameState::next_generation()
     #ifdef DEBUG
 	std::cout << "(" << rank << ") Board size: " << rows << " x " << cols << std::endl;
     #endif
-    std::vector<std::vector<int>> newBoard = board;
+    std::vector<std::vector<unsigned char>> newBoard = board;
     const auto start = std::chrono::system_clock::now();
     int32_t num_procs;
     callMPI(MPI_Comm_size(MPI_COMM_WORLD, &num_procs));
@@ -161,7 +161,7 @@ void GameState::next_generation()
             const int32_t snip_cols = snip_cols_default;
             int32_t end_row = start_row + snip_rows; // exclusive
             int32_t end_col = start_col + snip_cols; // exclusive
-            int32_t* board_snipped = (int32_t*)malloc(snip_rows * snip_cols * sizeof(int32_t));
+            unsigned char* board_snipped = (unsigned char*)malloc(snip_rows * snip_cols * sizeof(unsigned char));
             #ifdef DEBUG
             std::cout << "(" << rank << ") Snipping board for process " << proc_h*2+proc_w << " from (start_row: " << start_row << ", start_col: " << start_col << ") to (end_row: " << end_row << ", end_col: " << end_col << ")..." << std::endl;
             #endif
@@ -189,7 +189,7 @@ void GameState::next_generation()
             {
                 const int32_t inner_rows = snip_rows - 2;
                 const int32_t inner_cols = snip_cols - 2;
-                int32_t* new_board_snipped = (int32_t*)malloc(inner_rows * inner_cols * sizeof(int32_t));
+                unsigned char* new_board_snipped = (unsigned char*)malloc(inner_rows * inner_cols * sizeof(unsigned char));
                 calculate_snipped(new_board_snipped, board_snipped, snip_rows, snip_cols);
                 const int32_t start_inner_row = start_row + 1;
                 const int32_t start_inner_col = start_col + 1;
@@ -207,12 +207,12 @@ void GameState::next_generation()
                 std::cout << "(" << rank << ") Sending dim data to worker process " << proc_h*2 + proc_w << "..." << std::endl;
                 #endif
                 MPI_Request request;
-                callMPI(MPI_Isend(dim, 2, MPI_INT, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, &request));
+                callMPI(MPI_Isend(dim, 2, MPI_INT32_T, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, &request));
                 callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
                 #ifdef DEBUG
                 std::cout << "(" << rank << ") Sending board snipped data to worker process " << proc_h*2 + proc_w << "..." << std::endl;
                 #endif
-                callMPI(MPI_Isend(board_snipped, snip_rows * snip_cols, MPI_INT, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, &request));
+                callMPI(MPI_Isend(board_snipped, snip_rows * snip_cols, MPI_UNSIGNED_CHAR, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, &request));
                 callMPI(MPI_Waitall(1, &request, MPI_STATUS_IGNORE));
             }
         }
@@ -226,7 +226,7 @@ void GameState::next_generation()
             int32_t start_col = proc_w * chunk_width;
             int32_t end_col = start_col + chunk_width;
             int32_t dim[2];
-            callMPI(MPI_Recv(dim, 2, MPI_INT, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+            callMPI(MPI_Recv(dim, 2, MPI_UINT32_T, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
             #ifdef DEBUG
 			std::cout << "(" << rank << ") init receive board (hxw): " << (end_row - start_row) << " x " << (end_col - start_col) << std::endl;
             std::cout << "(" << rank << ") Receiving dim data from worker process " << proc_h*2 + proc_w << "..." << std::endl;
@@ -235,7 +235,7 @@ void GameState::next_generation()
             #endif
             const int32_t inner_rows = chunk_height;
             const int32_t inner_cols = chunk_width;
-            int32_t* new_board_snipped = (int32_t*)malloc(inner_rows * inner_cols * sizeof(int32_t));
+            unsigned char* new_board_snipped = (unsigned char*)malloc(inner_rows * inner_cols * sizeof(unsigned char));
             callMPI(MPI_Recv(new_board_snipped, inner_rows * inner_cols, MPI_INT, proc_h*2 + proc_w, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
             for (int32_t r = 0; r < inner_rows; ++r)
             {
@@ -318,7 +318,7 @@ void GameState::test_modus(std::string name) {
 /// @param name realtive paht and name of the file
 /// @param height dimension height
 /// @param width dimension width
-void GameState::PPM_writer(std::vector<std::vector<int32_t>> in, const std::string& name, int height, int width)
+void GameState::PPM_writer(std::vector<std::vector<unsigned char>> in, const std::string& name, uint32_t height, uint32_t width)
 {
     std::ofstream file(name, std::ios::out | std::ios::binary);
     if (!file)
@@ -362,14 +362,14 @@ void GameState::save_frame(const std::string filename, int32_t height, int32_t w
     PPM_writer(board, filename, height, width);
 }
 
-static int count_live_neighbors_worker(int *board, const int row, const int col, const int cols)
+static uint32_t count_live_neighbors_worker(unsigned char *board, const uint32_t row, const uint32_t col, const uint32_t cols)
 {
     #ifdef DEBUG
     int rank;
     callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
     std::cout << "(" << rank << ") Counting live neighbors for cell (" << row << ", " << col << "):" << std::endl;
     #endif
-    int live_count = 0;
+    unsigned char live_count = 0;
     for (int r = row - 1; r <= row + 1; ++r)
     {
         for (int c = col - 1; c <= col + 1; ++c)
@@ -388,17 +388,17 @@ static int count_live_neighbors_worker(int *board, const int row, const int col,
     return live_count;
 }
 
-void GameState::calculate_snipped(int *out, int *board_snipped, int rows, int cols)
+void GameState::calculate_snipped(unsigned char *out, unsigned char *board_snipped, uint32_t rows, uint32_t cols)
 {
     int rank;
     callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
-    const int inner_cols = cols - 2;
+    const uint32_t inner_cols = cols - 2;
 // #pragma omp parallel for collapse(2)
     for (int r = 1; r < rows - 1; ++r)
     {
         for (int c = 1; c < cols - 1; ++c)
         {
-            const int live_neighbors = count_live_neighbors_worker(board_snipped, r, c, cols);
+            const uint32_t live_neighbors = count_live_neighbors_worker(board_snipped, r, c, cols);
             if (board_snipped[r * cols + c])
             {
                 out[(r - 1) * inner_cols + (c - 1)] = (live_neighbors == 2 || live_neighbors == 3);
