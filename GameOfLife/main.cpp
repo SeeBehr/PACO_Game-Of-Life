@@ -7,7 +7,8 @@
 #include <GL/glut.h>
 #include <mpi.h>
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv)
+{
 	callMPI(MPI_Init(&argc, &argv));
 	int rank;
 	callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
@@ -26,7 +27,7 @@ int main(int argc, char** argv) {
 		// probability of a cell being alive at start (0-100)
 		constexpr std::uint32_t alive_prob = 30;
 		// scaling factor for window size
-		std::uint32_t multiply = 16;
+		std::uint32_t multiply = 1;
 
 		Render render(&argc, argv);
 		GameState game(height * multiply, width * multiply, pixel_size, refresh_rate, alive_prob, true, render, GameState::SEED::random);

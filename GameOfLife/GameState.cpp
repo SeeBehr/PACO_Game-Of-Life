@@ -89,8 +89,8 @@ void GameState::register_at_renderer()
         this->board[0].size(),
         this->pixel_size,
         this->refresh_rate,
-        [this](std::int32_t pos_h, std::int32_t pos_w)
-        { this->render_board(pos_h, pos_w); },
+        [this](std::int32_t pos_h, std::int32_t pos_w, std::int32_t show_h, std::int32_t show_w)
+        { this->render_board(pos_h, pos_w, show_h, show_w); },
         [this]()
         { this->next_generation(); });
 }
@@ -108,13 +108,13 @@ void GameState::print_board() const
     }
 }
 
-void GameState::render_board(int32_t pos_h, int32_t pos_w)
+void GameState::render_board(int32_t pos_h, int32_t pos_w, int32_t show_h, int32_t show_w)
 {
     const std::uint32_t rows = board.size();
     const std::uint32_t cols = board[0].size();
-    for (int r = 0; r < rows; ++r)
+    for (int r = 0; r < show_h; ++r)
     {
-        for (int c = 0; c < cols; ++c)
+        for (int c = 0; c < show_w; ++c)
         {
             uint32_t h = ((r + pos_h) % rows + rows) % rows;
             uint32_t w = ((c + pos_w) % cols + cols) % cols;
@@ -131,11 +131,11 @@ void GameState::next_generation()
     generation++;
     const int32_t rows = board.size();
     const int32_t cols = board[0].size();
-	int32_t rank;
-	callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
-    #ifdef DEBUG
-	std::cout << "(" << rank << ") Board size: " << rows << " x " << cols << std::endl;
-    #endif
+    int32_t rank;
+    callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
+#ifdef DEBUG
+    std::cout << "(" << rank << ") Board size: " << rows << " x " << cols << std::endl;
+#endif
     std::vector<std::vector<unsigned char>> newBoard = board;
     const auto start = std::chrono::system_clock::now();
     int32_t num_procs;
@@ -245,6 +245,7 @@ void GameState::next_generation()
             const int32_t inner_cols = chunk_width;
             unsigned char *new_board_snipped = (unsigned char *)malloc(inner_rows * inner_cols * sizeof(unsigned char));
             callMPI(MPI_Recv(new_board_snipped, inner_rows * inner_cols, MPI_UNSIGNED_CHAR, proc_h * 2 + proc_w, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE));
+#pragma omp parallel for
             for (int32_t r = 0; r < inner_rows; ++r)
             {
                 for (int32_t c = 0; c < inner_cols; ++c)
@@ -329,7 +330,7 @@ void GameState::test_modus(std::string name)
 /// @param name realtive paht and name of the file
 /// @param height dimension height
 /// @param width dimension width
-void GameState::PPM_writer(std::vector<std::vector<unsigned char>> in, const std::string& name, uint32_t height, uint32_t width)
+void GameState::PPM_writer(std::vector<std::vector<unsigned char>> in, const std::string &name, uint32_t height, uint32_t width)
 {
     std::ofstream file(name, std::ios::out | std::ios::binary);
     if (!file)
@@ -378,11 +379,11 @@ void GameState::save_frame(const std::string filename, int32_t height, int32_t w
 
 static uint32_t count_live_neighbors_worker(unsigned char *board, const uint32_t row, const uint32_t col, const uint32_t cols)
 {
-    #ifdef DEBUG
+#ifdef DEBUG
     int rank;
     callMPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
     std::cout << "(" << rank << ") Counting live neighbors for cell (" << row << ", " << col << "):" << std::endl;
-    #endif
+#endif
     unsigned char live_count = 0;
     for (int r = row - 1; r <= row + 1; ++r)
     {
@@ -390,15 +391,15 @@ static uint32_t count_live_neighbors_worker(unsigned char *board, const uint32_t
         {
             if (r == row && c == col)
                 continue;
-            #ifdef DEBUG
+#ifdef DEBUG
             std::cout << "(" << rank << ") board[" << r << "][" << c << "] = " << board[r * cols + c] << std::endl;
-            #endif
+#endif
             live_count += board[r * cols + c] ? 1 : 0;
         }
     }
-    #ifdef DEBUG
-	std::cout << "(" << rank << ") Total live neighbors for cell (" << row << ", " << col << "): " << live_count << std::endl;
-    #endif
+#ifdef DEBUG
+    std::cout << "(" << rank << ") Total live neighbors for cell (" << row << ", " << col << "): " << live_count << std::endl;
+#endif
     return live_count;
 }
 
