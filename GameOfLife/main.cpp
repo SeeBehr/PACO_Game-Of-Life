@@ -17,11 +17,11 @@ int main(int argc, char **argv)
 		std::cout << "Master process is running." << std::endl;
 		// Define simulation parameters
 		// number of rows
-		constexpr std::uint32_t height = 512;
+		constexpr std::uint32_t height = 540;
 		// number of columns
-		constexpr std::uint32_t width = 1028;
+		constexpr std::uint32_t width = 910;
 		// size of each cell in pixels
-		constexpr std::uint32_t pixel_size = 1;
+		constexpr std::uint32_t pixel_size = 2;
 		// refresh rate in milliseconds
 		constexpr std::uint32_t refresh_rate = 50;
 		// probability of a cell being alive at start (0-100)

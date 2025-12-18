@@ -124,6 +124,15 @@ void GameState::render_board(int32_t pos_h, int32_t pos_w, int32_t show_h, int32
             }
         }
     }
+    // std::cout << "Rendering board: " << std::endl;
+    // for (int r = 0; r < rows; ++r)
+    // {
+    //     for (int c = 0; c < cols; ++c)
+    //     {
+    //         std::cout << " " << board[r][c] << " ";
+    //     }
+    //     std::cout << std::endl;
+    // }
 }
 
 void GameState::next_generation()
