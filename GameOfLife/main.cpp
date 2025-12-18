@@ -32,9 +32,9 @@ int main(int argc, char **argv)
 
 		Render render(&argc, argv);
 		struct stat buffer;
-		if (argc > 0 && (stat(argv[0], &buffer) == 0))
+		if (argc > 1 && (stat(argv[1], &buffer) == 0))
 		{
-			std::fstream in(argv[0], std::ios::in);
+			std::fstream in(argv[1], std::ios::in);
 			in.exceptions(std::fstream::failbit | std::fstream::badbit);
 			GameState game(pixel_size, refresh_rate, true, render, in);
 		}

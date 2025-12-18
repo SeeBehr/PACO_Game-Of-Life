@@ -92,8 +92,8 @@ void read_board_from_file(std::vector<std::vector<unsigned char>> &board, std::f
     int32_t col = std::stoi(header[1]);
     int32_t line = std::stoi(header[2]);
     board.resize(line);
-#pragma omp parallel for
-try {
+    try {
+    #pragma omp parallel for
         for (int i = 0; i < line; ++i)
         {
             std::vector<unsigned char> row;
@@ -414,8 +414,8 @@ void GameState::save_frame(const std::string filename, int32_t height, int32_t w
     const std::size_t h = static_cast<std::size_t>(height);
     std::vector<unsigned char> image(w * h * 3);
 
-    glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(0, 0, width, height, GL_RGB, GL_UNSIGNED_BYTE, image.data());
+    // glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    // glReadPixels(0, 0, width, height, GL_RGB, GL_UNSIGNED_BYTE, image.data());
 
     PPM_writer(board, filename, height, width);
 }
