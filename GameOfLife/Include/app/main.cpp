@@ -20,15 +20,31 @@ int main(int argc, char **argv)
 		callMPI(MPI_Comm_size(MPI_COMM_WORLD, &num_procs));
 		std::uint32_t num_proc_w = 1;
 		std::uint32_t num_proc_h = 1;
-		for (num_proc_h = 1; num_proc_h <= num_procs/2; num_proc_h++)
+		for (std::uint32_t test_num_proc_h = 1; test_num_proc_h <= num_procs / 2; test_num_proc_h++)
 		{
-			if (num_procs % num_proc_h == 0)
+#ifdef DEBUG
+			std::cout << "Trying test_num_proc_h = " << test_num_proc_h << std::endl;
+#endif
+			if (num_procs % test_num_proc_h == 0)
 			{
+				num_proc_h = test_num_proc_h;
 				num_proc_w = num_procs / num_proc_h;
+#ifdef DEBUG
+				std::cout << "Found factor: " << num_proc_h << std::endl;
+				std::cout << "Corresponding num_proc_w = " << num_proc_w << std::endl;
+#endif
 				if (num_proc_w <= num_proc_h)
+				{
+#ifdef DEBUG
+					std::cout << "Using num_proc_h = " << num_proc_h << ", num_proc_w = " << num_proc_w << std::endl;
+#endif
 					break;
+				}
 			}
 		}
+#ifdef DEBUG
+		std::cout << "Determined num_proc_h = " << num_proc_h << ", num_proc_w = " << num_proc_w << std::endl;
+#endif
 		if (num_proc_h * num_proc_w != num_procs)
 		{
 			std::cerr << "Number of processes must be factorizable into two integer factors." << std::endl;
@@ -36,8 +52,10 @@ int main(int argc, char **argv)
 			MPI_Finalize();
 			exit(1);
 		}
+#ifdef DEBUG
 		std::cout << "Using " << num_proc_h << " processes in height and " << num_proc_w << " processes in width." << std::endl;
 		std::cout << "Master process is running." << std::endl;
+#endif
 		// Define simulation parameters
 		// number of rows
 		constexpr std::uint32_t height = 512;
@@ -54,15 +72,16 @@ int main(int argc, char **argv)
 
 		Render render(&argc, argv);
 		struct stat buffer;
+		GameState *game;
 		if (argc > 1 && (stat(argv[1], &buffer) == 0))
 		{
 			std::fstream in(argv[1], std::ios::in);
 			in.exceptions(std::fstream::failbit | std::fstream::badbit);
-			GameState game(num_proc_h, num_proc_w, pixel_size, refresh_rate, true, render, in);
+			game = new GameState(num_proc_h, num_proc_w, pixel_size, refresh_rate, true, render, in);
 		}
-
-		GameState game(height * multiply, width * multiply, num_proc_h, num_proc_w, pixel_size, refresh_rate, alive_prob, true, render);
-		game.register_at_renderer();
+		else
+			game = new GameState(height * multiply, width * multiply, num_proc_h, num_proc_w, pixel_size, refresh_rate, alive_prob, true, render);
+		game->register_at_renderer();
 		render.start();
 	}
 	else
