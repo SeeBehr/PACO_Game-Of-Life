@@ -9,7 +9,6 @@
 #include <mpi.h>
 #include <array>
 
-
 [[noreturn]] int main(int argc, char **argv)
 {
       callMPI(MPI_Init(&argc, &argv), "MPI_Init: initialize MPI runtime");
@@ -33,7 +32,7 @@
             // probability of a cell being alive at start (0-100)
             constexpr std::uint32_t alive_prob = 30;
             // scaling factor for window size
-            std::uint32_t multiply = 1;
+            std::uint32_t multiply = 55;
 
             std::uint32_t num_proc_w = 1;
             std::uint32_t num_proc_h = 1;
@@ -100,13 +99,12 @@
             std::vector<unsigned char> board_snipped_vector;
             std::vector<unsigned char> new_board_snipped_vector;
 
-
             std::array<std::uint32_t, 2> dim_with_border = {};
             callMPI(MPI_Recv(dim_with_border.data(), 2, MPI_UINT32_T, master_rank, 0, MPI_COMM_WORLD, MPI_STATUSES_IGNORE), "MPI_Recv: worker receiving chunk dimensions from master");
-            auto gpu_handler = GpuHandler(dim_with_border[0] , dim_with_border[1]);
+            auto gpu_handler = GpuHandler(dim_with_border[0], dim_with_border[1]);
 
             board_snipped_vector.resize(dim_with_border[0] * dim_with_border[1]);
-            new_board_snipped_vector.resize((dim_with_border[0] - 2) * (dim_with_border[1] - 2) );
+            new_board_snipped_vector.resize((dim_with_border[0] - 2) * (dim_with_border[1] - 2));
             const auto inner_board_height = dim_with_border[0] - 2;
             const auto inner_board_length = dim_with_border[1] - 2;
             while (true)
