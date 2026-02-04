@@ -32,7 +32,7 @@
             // probability of a cell being alive at start (0-100)
             constexpr std::uint32_t alive_prob = 30;
             // scaling factor for window size
-            std::uint32_t multiply = 55;
+            std::uint32_t multiply = 1;
 
             std::uint32_t num_proc_w = 1;
             std::uint32_t num_proc_h = 1;
