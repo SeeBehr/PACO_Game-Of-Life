@@ -153,7 +153,7 @@ $$\text{Speedup} = \frac{T_{\text{serial}}}{T_{\text{parallel}}}$$
 
 Ein linearer Speedup (Speedup = Anzahl der Prozessoren) bedeutet perfekte Parallelisierung ohne Overhead.
 Ein Speedup von weniger als eins bedeutet, dass der Overhead der Parallelisierung größer ist als der Nutzen der durch die Parallelisierung erreicht wird.
-
+Diese ist mit hilfe einer gestrichelten Linie in den Speedup-Diagrammen dargestellt
 Die gemessenen Speedup-Kurven zeigen typische Charakteristiken von parallel-skalierenden Systemen:
 
 \begin{itemize}
@@ -206,18 +206,16 @@ Der Speedup wurde zum einen zwischen der seriellen und OpenMP/MPI Implementierun
 \FloatBarrier
 
 \subsubsection{GPU-Auslastung und Profiling}
-
+\vspace{-30pt}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{bilder/Nsight.png}
+    \caption{Nsight-Profiling-Auswertung}
+    \label{fig:Nsight_Profiling}
+\end{figure}
+\vspace{-10pt}
 Eine detaillierte Analyse der GPU-Auslastung wurde mit NVIDIA Nsight durchgeführt.
-Diese Analysen ermöglichen es, die Effizienz der GPU-Nutzung zu bewerten und Engpässe zu identifizieren.
-
-Die Profiling-Ergebnisse zeigen folgende Erkenntnisse:
-
-\begin{itemize}
-    \item \textbf{Speicher-Transfers:} Der Transfer von Spielfelddaten zwischen Host und GPU stellt einen signifikanten Overhead dar, insbesondere bei großen Spielfeldgrößen.
-    \item \textbf{Kernel-Auslastung:} Die CUDA-Kernel für die Nachbarschaftsberechnung zeigen eine hohe GPU-Auslastung, was auf eine gute Parallelisierung hindeutet.
-    \item \textbf{Speicher-Bandbreite:} Die Speicherbandbreite ist teilweise ein limitierender Faktor, da die Nachbarschaftsberechnung mehrere Speicherzugriffe pro Zelle erfordert.
-    \item \textbf{CPU-GPU-Überlappung:} Eine optimale Überlappung von CPU-Berechnung und GPU-Transfers ist nur begrenzt möglich, da die CPU-Last gering ist.
-\end{itemize}
-
-Die Messungen zeigen, dass bei der aktuellen Implementierung nicht immer volle GPU-Auslastung erreicht wird.
-Dies ist teilweise bedingt durch den Kommunikations-Overhead zwischen Host und Device sowie durch die notwendigen Synchronisationspunkte.
+Die Profiling-Daten zeigen, dass die GPU und CPU immer abwechselnd, aber nicht gleichzeitig ausgelastet sind (\cref{fig:Nsight_Profiling}).
+Dies lässt sich dadruch erklären, dass die CPU die Daten für die GPU vorbereitet und anschließend wartet bis die GPU die Berechnung abgeschlossen hat.
+Erst danach werden die Daten wieder von der GPU zurück auf die CPU kopiert.
+Während die GPU rechnet, hat die CPU keine Aufgaben zu erledigen und ist aus, der Anwendung heraus, im Idle Zustand.
