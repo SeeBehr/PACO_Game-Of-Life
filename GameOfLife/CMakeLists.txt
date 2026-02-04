@@ -21,7 +21,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(ENABLE_OPENMP "Enable OpenMP" ON)
 option(ENABLE_MPI "Enable MPI" ON)
 
-option(TURN_OFF_BENCHMARK "Build benchmark mode (no rendering loop)" OFF)
+option(TURN_OFF_BENCHMARK "Build benchmark mode (no rendering loop)" ON)
 option(ENABLE_DEBUG "printing debug variables at runtime" OFF)
 option(ENABLE_LARGE_SPACE_SHIP "determined set how game of Life" OFF)
 
