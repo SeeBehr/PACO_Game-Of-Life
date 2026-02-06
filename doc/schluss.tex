@@ -94,12 +94,13 @@ Wenn man diese Sichtweise annimmt, ist es offensichtlich, dass die Daten nicht n
 Die Grafikkarte, besitzt ihren eingenen Speicher.
 Deshalb werden die Daten aus dem Speicherbereich des Prozesses in den speicher der GPU kopiert.
 Es lässt sich also die gleiche Optimierung, die für das senden über MPI getroffen wurde, auch auf das kopieren in den Grafikkartenspeicher anwenden (\cref{fig:Speicher_Wiederverwenden_GPU}).
-\begin{figure}[!h]
+\begin{figure}
     \centering
     \includegraphics[width=0.5\textwidth]{bilder/Memory_Reuse_Theory_GPU.png}
     \caption{GPU Speicher Wiederverwenden}
     \label{fig:Speicher_Wiederverwenden_GPU}
 \end{figure}
+\FloatBarrier
 
 Für beide Optimierungen gelten die gleichen Einschränkungen und Optimierungsgrade
 In der nullten Generation, wird weiterhin, erst die Dimension und anschließend das gesamte Boardsnippet gesendet, in allen folgenden aber nur noch der Rahmen, der in die Indizes der anderen Prozesse hineinragt.

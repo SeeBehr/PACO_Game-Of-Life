@@ -179,8 +179,7 @@ Obwohl diesees Vorgehen von gängigne objektorientierten Konventionen und modern
 Ausschalggebend war die hohe Auffruffrequemz der Funktion \emph{calculate\_snipped} in Kombination einem gewissen Misstrauen gegenüber der Zuverlässigkeit der Return Value Optimization (RVO) in allen Szenarien.
 Beim Zurückgeben eines Vektors über das Schlüsselwort \emph{return} besteht das Risiko, dass ein Deep Copy entsteht. Insbesondere bei großen Datenstrukturen kann dies zu zusätzlicher Allokation und damit zu spürbaren Laufzeitkosten führen.
 Um die Performance zuverlässig sicherzustellen, haben wir daher auf einen Rückgabewert verzichtet un der Funtkion \emph{calculate\_snipped} stattdessen einen Out-Parameter übergeben, in den das Ergebnis direkt geschrieben wird. Dadurch lassen sich unnötige Kopien und Speicherallokation vermeiden.
-
-
+\vspace{-10pt}
 \subsubsection{RAII für GPU Recoursen}
 RAII (Resource Acquisition Is Initialization) bezeichnet eine verbreitete Programmiertechnik zur Verwaltung von Ressourcen, welches vor allem Bekannt ist im Kontext von C++.\cite{RAII}
 Dieses Programmierparadigma ist weit verbreitet weil es Resourcen sicher handhabt. Die Konkrete Implementierung erkennt man Anhand des Kon- und Destruktor:
@@ -292,9 +291,11 @@ Dies ist eine elegante Implementierung von der Seite des Nvidia compilers.
 Dabei wird zur Kompilierzeit die For-Schleife betrachtet und ausgetauscht mit serieller Instruktionen des For-Schleifen-Körpers.
 Der zu hervorhebende Teil, ist wie der Compiler noch vor Laufzeit bestimmen, kann wie oft er den Körper der Forschleife ausrollen soll:
 Der Start und Endwert der Schleife \emph{for (int nr = r - 1; nr <= r + 1; ++nr)} lässt sich mathematisch beschreiben mit:
+\vspace{-10pt}
 \[
 nr_{\text{start}} = r - 1 \\
 \]
+\vspace{-10pt}
 und
 \[
 nr_{\text{end}} = r + 1

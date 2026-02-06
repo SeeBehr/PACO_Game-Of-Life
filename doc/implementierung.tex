@@ -186,6 +186,7 @@ Anschließend, kann der GameState initialisiert werden und die Berechnung des n�
 Um jedem Worker Prozess sein zugehöriges Snippet zu senden, wir eine zweifach verschachtelte Forschleife benutzt(\cref{code:Schleife_zur_Generierung_der_Snippets}).
 Aus den beiden Laufindize der For-Schleifen lassen sich die Startindize des aktuellen Chunks berechnen.
 Da zur berechnung der nächsten generation des Chunks das zugehörige Snippet bestimmt werden muss, muss das Boardsnipped mit den Chunkdimensionen + 2 erstellt werden.
+\vspace{-10pt}
 \begin{center}
   \begin{codeblock}
 uint32_t chunk_height = rows / num_proc_h;
@@ -226,6 +227,7 @@ Dadurch wird erst allen Prozessen das Snippet gesendet und danach der eigene Chu
 Nach der Berechnung, werden die neuen Chunks wieder von den Worker Prozessen an den Master Prozess gesendet.
 Dieser Sammelt sie über eine gleich aufgebaute For-Schleife ein und bildet das neue Board.
 Zuletzt wird per Swapbuffer-Funktionalität das Board geupdated (\cref{code:Chunks_zusammenführen_und_swappen}).
+\vspace{-10pt}
 \begin{center}
   \begin{codeblock}
 for (uint32_t proc_h = 0; proc_h < num_proc_h; ++proc_h)
@@ -255,6 +257,7 @@ std::swap(board, other_board);
   \end{codeblock}
   \captionof{listing}{Chunks zusammenführen und swappen}\label{code:Chunks_zusammenführen_und_swappen}
 \end{center}
+\vspace{-10pt}
 
 Dieses Problem hätte sich auch mit Hilfe der Spread und Gather Funktionalität lösen lassen.
 Dafür muss man alle Snippets im Voraus berechnen und dann Gleichzeitig an alle senden.
