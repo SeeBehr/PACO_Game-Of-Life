@@ -183,7 +183,7 @@ for (std::uint32_t test_num_proc_h = 1; test_num_proc_h <= num_procs / 2; test_n
 \end{center}
 
 Anschließend, kann der GameState initialisiert werden und die Berechnung des nächsten Generation beginnen.
-Um jedem Worker Prozess sein zugehöriges Snippet zu senden, wir eine zweifach verschachtelte vorschleife benutzt(\cref{code:Schleife_zur_Generierung_der_Snippets}).
+Um jedem Worker Prozess sein zugehöriges Snippet zu senden, wir eine zweifach verschachtelte Forschleife benutzt(\cref{code:Schleife_zur_Generierung_der_Snippets}).
 Aus den beiden Laufindize der For-Schleifen lassen sich die Startindize des aktuellen Chunks berechnen.
 Da zur berechnung der nächsten generation des Chunks das zugehörige Snippet bestimmt werden muss, muss das Boardsnipped mit den Chunkdimensionen + 2 erstellt werden.
 \begin{center}

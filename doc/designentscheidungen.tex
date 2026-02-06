@@ -287,10 +287,10 @@ __global__ void kernel(const unsigned char *board_snipped, uint32_t const cols, 
 \end{center}
 Beim Inhalt der Kernels war alles der großteil relativ unkompliziert und problemlos, aus der seriellen Logik umsetzbar.
 Nach dem bestimmen der Zelle für jeden Einzelnen Thread welches durch den BlockIdx, BlockDim und Threadindex bestimmt, wird die klassische GameOfLife Logik angewendet.
-Ein erwähnenswertes Detail welches wir als nette Optimierung empfunden haben, ist das \emph{\#pragma unroll} an beidem vorschleifen. Dieses "rollt", wie der Name bereits beschreibt, die Vorschleife aus.
+Ein erwähnenswertes Detail welches wir als nette Optimierung empfunden haben, ist das \emph{\#pragma unroll} an beidem Forschleifen. Dieses "rollt", wie der Name bereits beschreibt, die Forschleife aus.
 Dies ist eine elegante Implementierung von der Seite des Nvidia compilers.
 Dabei wird zur Kompilierzeit die For-Schleife betrachtet und ausgetauscht mit serieller Instruktionen des For-Schleifen-Körpers.
-Der zu hervorhebende Teil, ist wie der Compiler noch vor Laufzeit bestimmen, kann wie oft er den Körper der Vorschleife ausrollen soll:
+Der zu hervorhebende Teil, ist wie der Compiler noch vor Laufzeit bestimmen, kann wie oft er den Körper der Forschleife ausrollen soll:
 Der Start und Endwert der Schleife \emph{for (int nr = r - 1; nr <= r + 1; ++nr)} lässt sich mathematisch beschreiben mit:
 \[
 nr_{\text{start}} = r - 1 \\
