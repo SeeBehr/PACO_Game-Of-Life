@@ -13,7 +13,11 @@ Voraussetzungen:
 - OpenMP
 - CUDA Toolkit + NVIDIA Treiber (nur fuer GPU-Pfade)
 
+
 Schritte (in einer "Developer Command Prompt for VS" bzw. mit gesetzter VS-Umgebung):
+Die Option für das Large_Space_Ship kann in der Cmakelist.txt angewendet werden. (beachte die Cmake neu zu laden)
+Mehr Informationen gibt es in der Dokumentation.
+
 1. In das Projektverzeichnis wechseln:
 ```powershell
 cd GameOfLife
@@ -30,3 +34,5 @@ cmake --build out\build\x64-release
 ```powershell
 mpiexec -n 1 out\build\x64-release\GameOfLife.exe
 ```
+
+
