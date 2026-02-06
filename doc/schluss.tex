@@ -3,7 +3,6 @@
 
 \subsection{Fazit}
 
-\subsubsection{Zusammenfassung}
 Im Projekt Game Of Life haben wir das 0 Player Spiel von John Horton Conway in C++ implementiert.
 Dabei haben wir uns mit Optimierungsmöglichkeiten und Parallelisierung stark auseinandergesetzt und die 3 Technologien MPI, OpenMP und Cuda implementiert.
 Ziel war es unter Berücksichtigung der Hardwarearchitekturen sowie abstrakter Parallelisierungstheorien und geeigneter Frameworks eine möglichst hohe Performance zu erreichen.
@@ -18,7 +17,7 @@ Während der eine sich sehr stark in die C programmiersprache vertieft und viel 
 Der heutige C++ standard hat sich, durch die viele Features und Grundkonzepte sehr Stark von der ursprungssprache C entwickelt.
 Grundfunktionen wie Malloc, Free, memcpy und Nutzung raw-pointer brachten regelmäßig auftretende Diskussionen über Performance, Memory-safety und Skalierbarkeit des Projektes. \\
 \\
-Weitere Herausforderungen ergaben sich durch typische Probleme des Software-Engineering. Während einem verschatelte Logik und die Aufteilung Sinnhaft erschien, hatte der andere erhebliche Schwierigkeiten diese nachzuvollziehen.\\
+Weitere Herausforderungen ergaben sich durch typische Probleme des Software-Engineering. Während einem verschachtelte Logik und die Aufteilung Sinnhaft erschien, hatte der andere erhebliche Schwierigkeiten diese nachzuvollziehen.\\
 Dementsprechend wurde die Implementierung neuer Features oder das Fixen von Bugs zu einer Herausforderung.
 Weiterhin hatten ab einen gewissen Punkt große Schwierigkeiten unseren eigenen Code zu verstehen und einen Überblick zu behalten. Vor allem erschwert wurde dies durch MPI und OpenMP Funktionen / Aufrufe.
 Ab einen gewissen Punkt wurde regelmäßiges Refactoring und Aufräumen notwendig um neue features hinzufügen zu könnnen.
@@ -61,16 +60,16 @@ Cuda und die Graphikkartenprogrammierung brachte uns neue bisher unereichbare M�
 Von nette Komponente fürs Gaming entwickelte sich unsere Ansicht auf die Grafikkarte als Erweiterung des Systems zur bewältigung von Berechnungen immens vielen Daten.
 Dabei musste viel neues Wissen unter betracht gezogen werden, wie z.B. die Architektur einer GPU und den mitkommenden Patterns.
 
-\subsubsection{Danksagung}
-
-Hier möchten wir uns noch rechtherzlich unseren Dank an Marco Fehrenbach, unseren Dozenten, ausdrücken. Das Projekt GameOfLife wurde im Rahmen der Veranstaltung \emph{Parallel Computing} erstellt.
-Parallel Computing konnte längere Zeit an unserer Hochschule, der HTWG, aufgrund Dozentenmangel, nicht angeboten werden. \\
-Erst durch abschließen des Projektes realisierten wir den Nutzen des gelernten und was wir denn verpasst hätten, hätte es diese Veranstaltung nicht gegeben.
-Marco Fehrenbach hat zuverlässig interaktive Vorlesungen gehalten und beziehte sich nicht auf reinen, faden Frontalunterricht. \\
-Viel Mühe und Zeit wurde investiert uns die Konzepte der Parallelisierung vorzubereiten und beizubringen.
-Dieser Paragraph soll ausdrücken, dass dies Gesehen und vor allem wertgeschätzt worden ist.
-
-
+% \subsubsection{Danksagung}
+%
+% Hier möchten wir uns noch rechtherzlich unseren Dank an Marco Fehrenbach, unseren Dozenten, ausdrücken. Das Projekt GameOfLife wurde im Rahmen der Veranstaltung \emph{Parallel Computing} erstellt.
+% Parallel Computing konnte längere Zeit an unserer Hochschule, der HTWG, aufgrund Dozentenmangel, nicht angeboten werden. \\
+% Erst durch abschließen des Projektes realisierten wir den Nutzen des gelernten und was wir denn verpasst hätten, hätte es diese Veranstaltung nicht gegeben.
+% Marco Fehrenbach hat zuverlässig interaktive Vorlesungen gehalten und beziehte sich nicht auf reinen, faden Frontalunterricht. \\
+% Viel Mühe und Zeit wurde investiert uns die Konzepte der Parallelisierung vorzubereiten und beizubringen.
+% Dieser Paragraph soll ausdrücken, dass dies Gesehen und vor allem wertgeschätzt worden ist.
+%
+%
 \subsection{Ausblick}
 Es gibt noch einige weitere Möglichkeiten, das Programm effizienter zu gestalten.
 Da das bottleneck der Simulation der verwendete Speicher und das kopieren oder Senden dieser Daten ist, betreffen alle Optimierungen die Speicher nutzung.
@@ -173,4 +172,3 @@ Eine robuste Lösung hätte entweder identische Benutzerkonten mit identischen P
 
 Aus diesem Grund wurde entschieden wir uns, den Ansatz eines verteilten MPI-Betriebs über ein VPN nicht weiter zu verfolgen.
 Die vorhandene MPI-Impelentierung verbleibt als lokale Parallelisierungsoption im Projekt, während der Fokus auf der funtionalen Korrektheit sowie der Performance der Cuda- und OpenMP-Implementierung liegt.
-

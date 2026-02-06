@@ -77,7 +77,11 @@ Außerdem erhält die Funktion einen Zeiger auf den Allozierten Speicherbereich,
 In dieser Funktion, muss darauf geachtet werden, dass die Indizes korrekt berechnet werden.
 Wenn das Snipped am Rand des Spielfelds liegt, müssen die Zellen der gegenüberliegenden Ränder kopiert werden, um das zirkuläre Feld zu gewährleisten.
 %TODO: vieleicht c und cols noch beschreiben
-Die Umwandlung der Indizes des erweiterten Boards in die Indizes des originalen Boards erfolgt durch diese Formel: $(c \% cols + cols) \% cols$.
+Die Umwandlung der Indizes des erweiterten Boards in die Indizes des originalen Boards erfolgt durch die Formel
+\[
+(c \% cols + cols) \% cols
+\]
+$C$ steht Hierbei für die aktuelle Spalte und $cols$ für die Anzahl der Spalten des originalen Boards.
 Das zweifache Modulo stellt sicher, dass negative Indizes korrekt umgewandelt werden.
 
 Nachdem das Snipped erstellt wurde, kann die Berechnung der nächsten Generation für diesen Chunk durchgeführt werden.

@@ -2,7 +2,7 @@
 
 \subsection{Bibliotekhen-Abhängikeiten}
 
-Die Installationsanleitung bezieht sich für windows-systeme. Durch die verschieden genutzten Bibliotekhen leiten sich mehrere Abhängikeiten ab:
+Die Installationsanleitung bezieht sich für Windows-systeme. Durch die verschieden genutzten Bibliotekhen leiten sich mehrere Abhängikeiten ab:
 \begin{itemize}
     \item C-compiler (hier: MSVC)
     \item OpenMP
@@ -22,7 +22,7 @@ Ausschlaggebend für die installation wird Cmake sein, welches zum orchestrieren
 \end{figure}
 
 \subsubsection{MPI}
-Zum teilen, der verschiedenen Prozesse wird MPI verwendet. Auf windows wurde die Funktion mithilfe MS-MPI verwendet welches \href{https://www.microsoft.com/en-us/download/details.aspx?id=105289}{\{hier\}} heruntergeladen und über den standard windows installer wizard installiert werden kann.
+Zum teilen, der verschiedenen Prozesse wird MPI verwendet. Auf Windows wurde die Funktion mithilfe MS-MPI verwendet welches \href{https://www.microsoft.com/en-us/download/details.aspx?id=105289}{\{hier\}} heruntergeladen und über den standard windows installer wizard installiert werden kann.
 \subsubsection{GPU-Abhängikeiten}
 Aus den GPU Abhängikeiten werden im context für Cuda zwei verschiedene Umgebungen gebraucht. NVCC (Nvidia Cuda compiler), und der Nvidia Treiber.
 Der NVCC kann über die \href{https://developer.nvidia.com/cuda-downloads}{offizielle Homepage} heruntergeladen werden. Selbiges gilt für den GPU-Treiber.
@@ -37,7 +37,7 @@ Wie bereits oben beschrieben wird zur Orchestrierung der build-tool-chain cmake 
 Bekannte IDEs wie (MSVS, Clion, etc.) besitzen oft automatisierte Cmake erkennung bei öffnen des Projekts.
 Falls dies nicht klappen sollte, steht folglich eine schnelle Anleitung wie man dies über die Kommandozeile kompilieren kann.
 
-Damit die bekannten Cmake und die weiteren Tools im Path angegeben wird, muss die MSVS Terminal session geladen werden oder gleich das integrierte Terminal genutzt.
+Damit die bekannten Cmake und die weiteren Tools im Path angegeben wird, muss die MSVS Terminal session geladen oder gleich das integrierte Terminal genutzt werden.
 Die Terminal session wird über
 
 \begin{codeblock}
